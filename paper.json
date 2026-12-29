@@ -1,0 +1,44 @@
+{
+  "title": "How many item counts certify bundle choice? Another proof of transitive rationalizability",
+  "status": "preprint",
+  "date": "2026-12-29",
+  "version": "1.0.0",
+  "authors": [
+    "Yuanhongde Wang"
+  ],
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "license": "LicenseRef-AllRightsReserved-NoClaude",
+  "verification": "Lean 4.36.0, Std only, eight axiom reports. Theorem 1 in both directions for arbitrary item types, integer recovery, and reflexivity and antisymmetry of the constructed relation. Real weights, linear extension and the sharp interaction degree (Theorem 3) are paper arguments. Independent exact checks on three-item rules and 36 parity examples. TeX is built separately.",
+  "problemSources": [
+    {
+      "label": "Samson Alva · Journal of Economic Theory 173 (2018), 320–333",
+      "url": "https://doi.org/10.1016/j.jet.2017.11.007"
+    },
+    {
+      "label": "Alva, author version p. 3, unnumbered question before Related Literature; model pp. 5 and 7",
+      "url": "https://samsonalva.com/WARP.pdf#page=3"
+    },
+    {
+      "label": "Yi-You Yang · Rationalizable choice functions · Games and Economic Behavior 123 (2020), 120–126",
+      "url": "https://doi.org/10.1016/j.geb.2020.07.003"
+    },
+    {
+      "label": "Same question, different proof · jet-private-bundles-crown-width",
+      "url": "https://github.com/zianyan233/jet-private-bundles-crown-width"
+    },
+    {
+      "label": "Thomas Kahle · Neighborliness of Marginal Polytopes, Lemma 9",
+      "url": "https://arxiv.org/pdf/0809.0786#page=4"
+    },
+    {
+      "label": "Gonczarowski, Kominers & Shorrer · Theoretical Economics 20 (2025), §3, Theorem 3",
+      "url": "https://doi.org/10.3982/TE5878"
+    },
+    {
+      "label": "Kahle · Erratum to Neighborliness of marginal polytopes (2012)",
+      "url": "https://doi.org/10.1007/s13366-011-0020-3"
+    }
+  ],
+  "scope": "Another proof for the known [Alva question, author p. 3](https://samsonalva.com/WARP.pdf#page=3), not a first solution. For single-valued choice on every subset of any nonempty item set, unique-greatest transitive rationalization is equivalent to this test for every finite list of menus and every integer k ≥ 0: if fewer than 2^k distinct bundles win, any feasible replacements preserving joint counts through order k must leave each row unchanged. Unlike [jet-private-bundles-crown-width](https://github.com/zianyan233/jet-private-bundles-crown-width), the proof uses signed frequencies and binary marginal support. For n,D ≥ 1, among transitively rationalizable rules on n items with at most D different winning bundles, the sharp worst-case interaction degree is min(n, 1 + floor(log₂ D))."
+}

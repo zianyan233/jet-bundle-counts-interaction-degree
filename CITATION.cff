@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the original problem source."
+title: "How many item counts certify bundle choice? Another proof of transitive rationalizability"
+type: software
+authors:
+  - given-names: Yuanhongde
+    family-names: Wang
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: 1.0.0
+date-released: 2026-12-29
+repository-code: "https://github.com/zianyan233/jet-bundle-counts-interaction-degree"
+license-url: "https://github.com/zianyan233/jet-bundle-counts-interaction-degree/blob/main/LICENSE"

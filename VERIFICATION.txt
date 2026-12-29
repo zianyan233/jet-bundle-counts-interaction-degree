@@ -1,0 +1,13 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'ItemAudit.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ItemAudit.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ItemAudit.audit_of_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ItemAudit.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ItemAudit.rational_of_audit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ItemAudit.reaches_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ItemAudit.reaches_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ItemAudit.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+Three items: 4096 rules; 40320 rankings; 244 rational rules; exact agreement
+Parity: 36 full-domain cases; degree, range and joint counts verified
+exit=0

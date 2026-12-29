@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfstartview={}]{hyperref}
+\setlength{\textwidth}{6.3in}
+\setlength{\oddsidemargin}{.1in}
+\setlength{\textheight}{9.02in}
+\setlength{\topmargin}{-.66in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{How many item counts certify bundle choice?\\
+\large Another proof of transitive rationalizability}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an alternative proof of the known rationalizability result
+answering Alva's question on single-valued combinatorial choice. In a finite list of decisions,
+replace each chosen bundle by any bundle feasible in the same row.
+Suppose that for every group of at most $k$ items the number of rows
+containing that group stays unchanged. Our test forbids any change
+when fewer than $2^k$ distinct bundles were chosen. Requiring this for every list and every nonnegative integer $k$
+is equivalent to transitive rationalizability, even for infinite menus.
+The proof adds signed changes in bundle frequencies to construct the
+relation. For $n$ items and at most $D$ distinct choices, we also determine
+the sharp worst-case interaction degree of a rationalizing polynomial:
+$\min\{n,1+\lfloor\log_2 D\rfloor\}$. The support estimate behind both
+results is the binary marginal bound of Kahle.
+\end{abstract}
+
+\section{The question and the test}
+In the last paragraph before Related Literature,
+Alva~\cite[author version, p.~3]{alva} asks for a simple combinatorial
+condition equivalent to rationalization by some transitive relation.
+We give another proof for this known problem, not a first solution.
+In the model
+of pp.~5 and 7, $X$ is any nonempty set of items. A function
+$C:\Pow(X)\to\Pow(X)$ satisfies $C(Y)\subseteq Y$.
+Only one bundle is selected, but it can be empty or infinite. We seek
+a transitive relation $R$ on bundles such that for all $Y,A\subseteq X$,
+\begin{equation}\label{rat}
+ A=C(Y)\quad\Longleftrightarrow\quad
+ A\subseteq Y\ \text{ and }\ A\,R\,B\quad\text{for every }B\subseteq Y .
+\end{equation}
+This requires a unique greatest element, not just a maximal one.
+We assume neither completeness of $R$ nor substitutability of $C$.
+
+A row records a menu $Y_i$, the winner $A_i=C(Y_i)$, and a proposed
+replacement $B_i\subseteq Y_i$. A packet is any finite list of rows;
+menus may repeat, with different replacements. For a finite set of items
+$S$ write $m_S(A)=\one\{S\subseteq A\}$. An audit of order $k$ counts
+joint occurrences, not just occurrences of individual items.
+
+\begin{theorem}\label{main}
+A transitive relation satisfying~\eqref{rat} exists if and only if the following test
+holds for every packet and every integer $k\ge0$:
+\begin{equation}\label{audit}
+\left.\begin{array}{l}
+ |\{A_i:i\}|<2^k,\\[2pt]
+ \displaystyle\sum_i m_S(A_i)=\sum_i m_S(B_i)
+ \quad (S\subseteq X,\ |S|\le k)
+\end{array}\right\}
+\quad\Longrightarrow\quad A_i=B_i\ \text{for all }i .
+\end{equation}
+\end{theorem}
+
+For example, with three different winning teams, totals for individuals
+and pairs suffice. There is no separate bound on the number of different
+teams proposed as replacements. With four different winners the same check can fail even for
+rational choice. The distinction is between the \emph{order} of the counts
+and their number; on infinite $X$ this is a mathematical condition, not a
+finite running-time guarantee. The theorem does not infer preferences from
+anonymous counts alone: the analyst must also know which replacements
+are feasible in each row.
+
+\section{Recovering the frequencies}
+For each bundle $A$ let $e_A$ put unit mass there. A packet has signed
+difference $v=\sum_i(e_{A_i}-e_{B_i})$. For a real function $f$ on bundles
+write $v[f]=\sum_A v(A)f(A)$; all measures below have finite support.
+
+\begin{lemma}[Binary support bound]\label{support}
+Let $v$ be any finitely supported real signed measure on bundles.
+If $v\ne0$ and $v[m_S]=0$ for all $|S|\le k$, then at least $2^k$
+bundles have positive mass and at least $2^k$ have negative mass.
+\end{lemma}
+\begin{proof}
+For $k=0$ the empty test gives zero total mass, so both signs occur.
+For $k>0$ pick two different nonzero atoms and an item $x$ distinguishing
+them. Restrict $v$ to bundles containing $x$ and separately to bundles
+not containing $x$. Both restrictions are nonzero. For $|S|\le k-1$
+their moments are, respectively,
+\[
+ v[m_{S\cup\{x\}}]\quad\text{and}\quad
+ v[m_S]-v[m_{S\cup\{x\}}].
+\]
+Both vanish. Induction gives $2^{k-1}$ atoms of each sign in each of
+two disjoint classes.
+\end{proof}
+
+For finite $X$ with $1\le k<|X|$, this is the binary bound stated in
+Kahle~\cite[preprint, Lemma 9]{kahle} for the complex
+of subsets of size at most $k$: its smallest nonface has size $k+1$.
+We give the proof in full, without relying on the published argument
+or its erratum. On a finite ground set, counts specifying
+zeros as well as ones follow by inclusion--exclusion. For an arbitrary
+ground set one could simply keep an item distinguishing each pair of
+support points. If at most $k$ coordinates remain, the full marginal
+already determines every mass. The direct proof avoids choosing a
+finite ground set. The bound concerns distinct atoms, not total
+multiplicity, and works for real weights.
+
+In~\eqref{audit} the positive support is contained in the set of winners.
+Thus the two premises imply $v=0$. In particular $v[\one_T]=0$ for
+\emph{every} class $T$ of bundles, whether or not it can be described
+by a short list of items.
+
+\section{From counts to a preference and back}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose first that $R$ satisfies~\eqref{rat}. For an arbitrary bundle $B$
+let $T_B=\{A:A\,R\,B\}$. Since $A_i\,R\,B_i$, transitivity implies
+\[
+ \one_{T_B}(A_i)-\one_{T_B}(B_i)\ge0 .
+\]
+Under the audit premises the sum is zero, so equality holds row by row.
+Fix $i$. For each $B\subseteq Y_i$ the winner belongs to $T_B$;
+hence $B_i$ does too. By uniqueness $B_i=A_i$. The same conclusion holds for each positive-weight row
+if a finite nonnegative combination of the differences vanishes:
+apply the same indicator to that combination. Each summand is
+nonnegative, so every positive-weight row has equal indicators.
+
+Conversely, suppose the test holds. Every packet with zero difference
+has unchanged rows: choose $k$ with $2^k$ greater than its length.
+Let $G$ be the set of signed differences of all packets, including
+the empty packet. Define
+\[
+ A\,R\,B\quad\Longleftrightarrow\quad e_A-e_B\in G .
+\]
+Concatenation adds differences, so $R$ is transitive; the empty packet
+gives reflexivity. A single row gives $C(Y)\,R\,B$ for every
+$B\subseteq Y$. If a second feasible bundle $A$ is greatest, in
+particular $A\,R\,C(Y)$. Take a packet witnessing this comparison
+and append the row $(Y,C(Y),A)$. The difference is now zero, so the
+appended row is unchanged. Thus $A=C(Y)$, proving~\eqref{rat}.
+\end{proof}
+
+In fact $R$ is antisymmetric: opposite witnesses concatenate to zero,
+so each witness has only unchanged rows. Then $e_A-e_B=0$ forces $A=B$.
+Any linear extension preserves all strict winner comparisons. No
+extension is needed for the question as posed.
+
+\section{The sharp interaction degree}
+On a finite item set, a score with interactions of order at most $k$ is
+\[
+ u(A)=\sum_{S\subseteq X,\ |S|\le k} c_S m_S(A),\qquad c_S\in\R .
+\]
+It is a multilinear polynomial in the membership bits. We impose no sign
+or monotonicity restrictions. A score rationalizes $C$ if $C(Y)$ uniquely maximizes it over all subsets of each $Y$.
+
+\begin{theorem}\label{degree}
+For integers $n,D\ge1$, the least degree sufficient for every transitively
+rationalizable rule on $n$ items with at most $D$ different winners is
+\[
+ h=\min\{n,1+\lfloor\log_2 D\rfloor\}.
+\]
+Integer coefficients suffice.
+\end{theorem}
+\begin{proof}
+Write $m(A)=(m_S(A))_{|S|\le h}$. Form the finite set of differences
+$m(C(Y))-m(B)$ for $B\subseteq Y$, $B\ne C(Y)$. It is nonempty
+since $n\ge1$. If zero were in its convex hull, use the coefficients
+of such a combination to weight the corresponding full bundle differences
+$e_{C(Y)}-e_B$, giving a signed measure $v$. Its moments through order
+$h$ vanish. When $h<n$, at most $D<2^h$ atoms are positive, so
+Lemma~\ref{support} gives $v=0$. When $h=n$, the identity
+\[
+ \one\{A=B\}=\sum_{B\subseteq S\subseteq X}
+ (-1)^{|S\setminus B|}m_S(A)
+\]
+gives the same conclusion. The weighted fact in the preceding proof
+now contradicts the use of changed rows only.
+
+Let $c$ be a point of minimum Euclidean norm in the compact convex hull.
+For every difference $d$, differentiating $\|c+t(d-c)\|^2$ at $0$
+from the right gives $c\cdot d\ge\|c\|^2>0$. These coefficients
+therefore work. There are only finitely many strict inequalities, so
+a sufficiently close rational approximation followed by common positive
+scaling gives integer coefficients.
+
+For the lower bound set $k=h-1$. Choose $k$ ordinary items $U$ and
+one switch $x\notin U$. Call a bundle good if it lies in
+$U\cup\{x\}$ and has even cardinality. Call the remaining bundles bad. Rank every good bundle above
+every bad bundle. Among good bundles prefer more ordinary items,
+breaking remaining ties by a fixed strict total order; also order the bad
+bundles strictly. Choose the highest feasible bundle at every menu.
+The empty bundle is good, and each good bundle wins at its own menu:
+a proper good subset must lose an ordinary item. Hence the range
+consists of exactly $2^k\le D$ bundles, even when $n>h$.
+
+For every $T\subseteq U$ use menu $T\cup\{x\}$. Of the two bundles containing
+all of $T$ in that menu, exactly one is good. It wins since any other
+good candidate has fewer ordinary items. Replace it
+by the other setting. Every even subset of the active items appears
+once as a winner and every odd subset once as a replacement. Any test
+on at most $k$ active items leaves an untested active item; toggling
+that item pairs even and odd bundles passing the test. Tests using an
+inactive item count zero on both sides. Thus the sum of any score of
+degree at most $k$ is unchanged, contradicting strict preference for
+the winner in every row.
+\end{proof}
+
+Here is one explicit choice of the tie-breaks and bad-bundle order,
+realized by a score of degree $h$. Put $V=U\cup\{x\}$ and number all items from $1$ to $n$.
+Use
+\[
+ (n+1)\left(\frac{1+\prod_{i\in V}(1-2m_{\{i\}}(A))}{2}
+        -|A\setminus V|\right)
+ +|A\cap U|+\sum_{i\in A}2^{-i}.
+\]
+The fraction tests even parity on $V$. The quantity in parentheses is
+one on good bundles and at most zero elsewhere. The ordinary-item
+count is at most $n-1$. The finite binary tail is less than one,
+separates distinct subsets, and cannot overturn a strict integer gap. Without a tie-break
+there can be several best even subsets of an odd menu missing the switch.
+
+This construction also explains the strict inequality in~\eqref{audit}.
+For $k=2$ the winning bundles are $\varnothing,\{a,x\},\{b,x\},\{a,b\}$,
+and the replacements in that order are $\{x\},\{a\},\{b\},\{a,b,x\}$.
+Each item appears twice and each pair once on both sides. This is a
+failure of a lower-order test, not a failure of rationalizability.
+
+\section{Comparison and verification}
+For a finite set of contracts, Yang~\cite[Definition 2, Theorems 1 and 3]{yang}
+tests chains of chosen sets for a revealed return comparison (SARP)
+and gives a graph algorithm. The corresponding criterion for arbitrary
+$X$ also follows from the general SARP theorem of Richter and Hansson;
+see Gonczarowski, Kominers and Shorrer~\cite[Theorem 3]{gks}.
+They use finite menus. Take bundles as alternatives and
+record the binary observation choosing $C(Y)$ from $\{C(Y),B\}$ for
+each $B\subseteq Y$ different from $C(Y)$. An order realizing these
+pairs ranks the winner first even on an infinite menu. Conversely, a
+strict cycle of these observations would give a reverse comparison
+by transitivity, making a losing bundle greatest on one of the menus.
+Thus this reduction, combined with their compactness proof, already
+handles the domain issue. Our construction instead adds finite
+certificates and does not require a total order.
+
+The earlier Atlas proof~\cite{private} uses contraction, private winners on incomparable
+menus, and separating binary attributes. Here the test forgets the row
+labels of the items being counted. We recover bundle frequencies by
+splitting on individual items, then use addition of signed differences
+to construct the relation on the original, possibly infinite domain.
+Rotating winners around a strict cycle balances the packet. Conversely a changed packet balanced at
+the bundle level gives a finite balanced directed multigraph after
+loops are removed, hence contains a cycle. This observation alone does
+not recover balance from lower-order counts or give the degree bound.
+
+The support estimate and its parity obstruction have a prior geometric
+interpretation in terms of marginal polytopes~\cite{kahle}. For a finite item set, the support bound
+precludes any affine dependence on fewer than $2^k$ distinct order-$k$ winner vectors
+and also precludes matching their average by a distribution supported
+outside them. Neither fact specifies the feasible comparisons. The lower bound here needs a
+\emph{full-domain} rule with the specified small range and a feasible
+row-by-row realization of the parity obstruction. Linear separation and
+cancellation are classical in measurement theory~\cite{scott}. Our
+conditional records differ from marginal stochastic choice~\cite{ar}:
+we do not posit a distribution of preferences or infer a missing joint
+distribution of menus and choices. Nor do we require ordinal concavity,
+as in the characterization of path independence by Yokote et al.~\cite{y}.
+We claim neither priority for the known equivalence nor novelty of
+the general support or separation arguments.
+
+\paragraph{Formal scope.}
+In \texttt{Key.lean} (Lean 4.36.0, Std), the theorem
+\texttt{characterization} in namespace \texttt{ItemAudit} proves Theorem~\ref{main} in
+both directions. Bundles are predicates. Each legal row stores its
+two bundles and has an existential menu witness. A list covering the
+winners replaces their cardinality: a shortest such list has one entry
+per distinct winner. Item lists can repeat entries, which does not
+change containment. The signed-count argument is integral; its
+formal version proves recovery against every predicate, using
+\texttt{sparse} and \texttt{recover}. The real-weight version,
+linear extension, and Theorem~\ref{degree}, including sharpness, are
+paper arguments. The constructed relation's reflexivity and
+antisymmetry are also checked. The independent finite regression compares
+all 4,096 three-item rules with the choices induced by all 40,320
+strict rankings, and checks the parity examples for $1\le h\le n\le8$,
+including the degree by inversion on the subset lattice. Neither
+finite computation replaces the general proofs.
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{alva} S. Alva.
+\href{https://doi.org/10.1016/j.jet.2017.11.007}{WARP and combinatorial choice}.
+Journal of Economic Theory 173 (2018), 320--333.
+\href{https://samsonalva.com/WARP.pdf\#page=3}{Author version}.
+\bibitem{yang} Y.-Y. Yang.
+\href{https://doi.org/10.1016/j.geb.2020.07.003}{Rationalizable choice functions}.
+Games and Economic Behavior 123 (2020), 120--126.
+\bibitem{gks} Y. A. Gonczarowski, S. D. Kominers and R. I. Shorrer.
+\href{https://doi.org/10.3982/TE5878}{To infinity and beyond: A general framework for scaling economic theories}.
+Theoretical Economics 20 (2025), 511--542.
+\bibitem{private} Y. Wang.
+\href{https://github.com/zianyan233/jet-private-bundles-crown-width}{Private bundles on incomparable menus: Another proof of transitive rationalizability and the size of a refutation}.
+Proof Atlas research preprint.
+\bibitem{kahle} T. Kahle.
+\href{https://arxiv.org/pdf/0809.0786}{Neighborliness of marginal polytopes}.
+arXiv:0809.0786, Lemma 9 and Theorem 13.
+Beitr\"age zur Algebra und Geometrie 51 (2010), 45--56;
+\href{https://doi.org/10.1007/s13366-011-0020-3}{erratum}, 53 (2012), 295.
+\bibitem{scott} D. Scott.
+\href{https://doi.org/10.1016/0022-2496(64)90002-1}{Measurement structures and linear inequalities}.
+Journal of Mathematical Psychology 1 (1964), 233--247.
+\bibitem{ar} Y. Azrieli and J. Rehbeck.
+\href{https://doi.org/10.3982/TE6021}{Marginal stochastic choice}.
+Theoretical Economics 21 (2026), no.~2.
+\bibitem{y} K. Yokote, I. E. Hafalir, F. Kojima and M. B. Yenmez.
+\href{https://arxiv.org/abs/2303.00892}{Rationalizing path-independent choice rules}.
+arXiv:2303.00892.
+\end{thebibliography}
+\end{document}
