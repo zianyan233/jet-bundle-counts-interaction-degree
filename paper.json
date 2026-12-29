@@ -40,5 +40,7 @@
       "url": "https://doi.org/10.1007/s13366-011-0020-3"
     }
   ],
-  "scope": "Another proof for the known [Alva question, author p. 3](https://samsonalva.com/WARP.pdf#page=3), not a first solution. For single-valued choice on every subset of any nonempty item set, unique-greatest transitive rationalization is equivalent to this test for every finite list of menus and every integer k ≥ 0: if fewer than 2^k distinct bundles win, any feasible replacements preserving joint counts through order k must leave each row unchanged. Unlike [jet-private-bundles-crown-width](https://github.com/zianyan233/jet-private-bundles-crown-width), the proof uses signed frequencies and binary marginal support. For n,D ≥ 1, among transitively rationalizable rules on n items with at most D different winning bundles, the sharp worst-case interaction degree is min(n, 1 + floor(log₂ D))."
+  "scope": "Another proof for the known [Alva question, author p. 3](https://samsonalva.com/WARP.pdf#page=3), not a first solution. For single-valued choice on every subset of any nonempty item set, unique-greatest transitive rationalization is equivalent to this test for every finite list of menus and every integer k ≥ 0: if fewer than 2^k distinct bundles win, any feasible replacements preserving joint counts through order k must leave each row unchanged. Unlike [jet-private-bundles-crown-width](https://github.com/zianyan233/jet-private-bundles-crown-width), the proof uses signed frequencies and binary marginal support. For n,D ≥ 1, among transitively rationalizable rules on n items with at most D different winning bundles, the sharp worst-case interaction degree is min(n, 1 + floor(log₂ D)).",
+  "doi": "10.5281/zenodo.25753820",
+  "zenodoDoi": "10.5281/zenodo.25753820"
 }
